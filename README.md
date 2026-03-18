@@ -5,6 +5,98 @@ Aplikasi pelacak GPS berbasis **Flutter** dengan integrasi backend untuk pelacak
 
 ---
 
+## 🚀 Panduan Instalasi & Menjalankan Aplikasi
+
+### Prasyarat
+
+Pastikan perangkat kamu sudah terinstal:
+
+| Kebutuhan | Versi Minimum | Link |
+|---|---|---|
+| Flutter SDK | 3.0.0 | [flutter.dev](https://flutter.dev/docs/get-started/install) |
+| Dart SDK | 3.0.0 | (sudah termasuk dalam Flutter) |
+| Android Studio / VS Code | Terbaru | [Android Studio](https://developer.android.com/studio) |
+| Android SDK | API 21+ | Via Android Studio |
+| Git | Terbaru | [git-scm.com](https://git-scm.com) |
+
+### Langkah 1 — Clone Repository
+
+```bash
+git clone https://github.com/GhaniPutra/Ngetces.git
+cd Ngetces
+```
+
+### Langkah 2 — Install Dependensi
+
+```bash
+flutter pub get
+```
+
+### Langkah 3 — Periksa Konfigurasi Flutter
+
+Pastikan environment Flutter kamu sudah siap:
+
+```bash
+flutter doctor
+```
+
+Semua item wajib harus berstatus ✅ sebelum melanjutkan. Jika ada yang ❌, ikuti petunjuk yang ditampilkan untuk memperbaikinya.
+
+### Langkah 4 — Hubungkan Perangkat / Emulator
+
+**Menggunakan perangkat fisik (Android):**
+1. Aktifkan **Developer Options** di pengaturan HP
+2. Aktifkan **USB Debugging**
+3. Hubungkan HP ke komputer via USB
+4. Izinkan koneksi debugging jika diminta
+
+**Menggunakan emulator:**
+```bash
+# Tampilkan daftar emulator yang tersedia
+flutter emulators
+
+# Jalankan emulator tertentu
+flutter emulators --launch <emulator_id>
+```
+
+Verifikasi perangkat terhubung:
+```bash
+flutter devices
+```
+
+### Langkah 5 — Jalankan Aplikasi
+
+```bash
+flutter run
+```
+
+**Opsi tambahan:**
+
+```bash
+# Jalankan dalam mode release (lebih cepat, tidak ada debug tools)
+flutter run --release
+
+# Jalankan di perangkat tertentu jika ada lebih dari satu
+flutter run -d <device_id>
+
+# Jalankan dengan verbose output untuk debugging
+flutter run -v
+```
+
+### Langkah 6 — Build APK (Opsional)
+
+```bash
+# Build APK debug
+flutter build apk
+
+# Build APK release (dioptimalkan)
+flutter build apk --release
+```
+
+File APK akan tersimpan di: `build/app/outputs/flutter-apk/app-release.apk`
+
+---
+
 ## ⚙️ Backend
 
 > Saat ini belum termasuk dalam struktur proyek Flutter.
@@ -56,15 +148,15 @@ Gunakan solusi routing yang jelas.
 
 ### 📍 Layanan Lokasi
 **Tujuan:** Mengambil lokasi perangkat & izin.  
-**Pustaka:** geolocator, location.
+**Pustaka:** geolocator.
 
 ### 🗺️ Integrasi Peta
 **Tujuan:** Menampilkan peta interaktif.  
-**Pustaka:** google_maps_flutter, flutter_map.
+**Pustaka:** flutter_map.
 
 ### 📡 Integrasi Bluetooth
 **Tujuan:** Komunikasi dengan perangkat GPS eksternal.  
-**Pustaka:** flutter_blue_plus, flutter_reactive_ble.
+**Pustaka:** flutter_blue_plus.
 
 ### 🧩 Komponen UI Utama
 - Dashboard / Home Screen  
@@ -81,7 +173,7 @@ Gunakan penanganan kesalahan yang kuat dan logging untuk debugging.
 
 ### 💾 Penyimpanan Lokal
 **Tujuan:** Cache data, preferensi, mode offline.  
-**Pustaka:** shared_preferences, hive, sqflite.
+**Pustaka:** sqflite, flutter_secure_storage.
 
 ### 🧪 Pengujian
 - **Unit Test**  
@@ -105,7 +197,7 @@ Ikon kustom untuk perangkat, pusat geofence, atau POI.
 **Format:** PNG.
 
 ### 🪶 Ilustrasi / Empty State
-Untuk halaman kosong seperti “Belum ada perangkat yang ditambahkan”.
+Untuk halaman kosong seperti "Belum ada perangkat yang ditambahkan".
 
 ### 🚀 Splash Screen
 **Format:** PNG / JPG.
@@ -127,17 +219,9 @@ Untuk halaman kosong seperti “Belum ada perangkat yang ditambahkan”.
 - **Backend (rencana):** Node.js / Firebase / Go  
 - **Database (rencana):** PostgreSQL / Firestore  
 - **Real-time:** WebSocket / FCM  
-- **Map:** Google Maps / OpenStreetMap
+- **Map:** OpenStreetMap (flutter_map)
 
 ---
 
 ## 👨‍💻 Kontributor
 - Akmal Ghani – Pengembang Flutter & UI/UX
-
----
-
-## 📥 Get the app
-
-Tester dapat mengunduh APK langsung dari GitHub Releases. Klik nama aplikasi di bawah untuk mengunduh APK terbaru:
-
-- [GPS Tracker (Android APK)](https://github.com/GhaniPutra/GPS_Tracker/releases/latest/download/GPS_Tracker.apk)
